@@ -22,8 +22,11 @@ def add(**k):
 
 add(
     n=1, nome="Não tem Instagram",
-    capa=("Sua empresa", "fora do Instagram",
-          "O checklist para enxergar quantos clientes podem estar escolhendo quem aparece por lá."),
+    capa=("Sua empresa<br>ainda não", "tem Instagram?",
+          "Pois é: quem não é visto não é lembrado. Veja os motivos para criar o seu hoje e parar de perder cliente para a concorrência."),
+    dentro=["Por que a sua empresa precisa estar no Instagram",
+            "As formas de vender por lá",
+            "Um teste rápido para ver onde você está perdendo venda"],
     porque=("Quem não aparece, *não é lembrado*",
             ["Hoje, ficar sem Instagram é quase como não ter site. A pessoa ouve falar da sua empresa, procura, não encontra e fica com o pé atrás.",
              "E enquanto isso, quem está lá mostra trabalho, responde dúvida e fecha venda."],

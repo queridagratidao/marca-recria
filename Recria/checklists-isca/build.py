@@ -41,11 +41,16 @@ h1 em,h2 em{color:#9c7a2e}.dark h1 em,.dark h2 em{color:#e4c988}
 p{font-size:28px;line-height:1.48;margin-bottom:18px}
 .rod{position:absolute;left:90px;right:90px;bottom:40px;display:flex;justify-content:space-between;font-size:19px;color:#a68c55}
 .capa{padding-top:200px}.capa .logo{width:300px;display:block;margin-bottom:50px}
+.capa.lista{padding-top:120px}.capa.lista .logo{width:260px;margin-bottom:40px}
 h1{font-family:'Playfair Display';font-size:88px;line-height:1.07;margin-bottom:30px}
 h1 em{display:block}
 .capa .sub{font-size:34px;line-height:1.5;max-width:840px}
 .fio{width:180px;height:3px;background:#c9a24e;margin:44px 0 28px}
 .arroba{font-size:23px;color:#e4c988}
+.capa .dentro{margin-top:36px;border:1px solid #6b5628;background:#14120e;padding:26px 32px 14px}
+.dentro b{display:block;font-family:'Playfair Display';font-size:30px;color:#e4c988;margin-bottom:6px}
+.capa .dentro li{font-size:26px;border:0;padding:9px 0}
+.dentro li i{width:14px;height:14px;background:#c9a24e;margin-top:11px}
 .box{border:1px solid #6b5628;border-left:6px solid #c9a24e;background:#0f0e0c;color:#e4c988;
  font-family:'Playfair Display';font-style:italic;font-size:28px;line-height:1.45;padding:24px 30px;margin-top:22px}
 .dark .box{background:#1b1710}
@@ -98,8 +103,12 @@ def html(c, fnt, logo, icone):
                 f'<div class="rod"><span>{rodape}</span><span>{n:02d}</span></div></section>')
 
     t1, t2, sub = c["capa"]
-    capa = (f'<section class="pg dark capa"><img class="logo" src="{logo}"><div class="eb">Presente Agência Recria</div>'
-            f'<h1>{t1}<em>{t2}</em></h1><p class="sub">{sub}</p><div class="fio"></div>'
+    dentro = ""
+    if c.get("dentro"):
+        dentro = ('<div class="dentro"><b>O que você recebe aqui</b><ul>'
+                  + "".join(f"<li><i></i><span>{x}</span></li>" for x in c["dentro"]) + "</ul></div>")
+    capa = (f'<section class="pg dark capa{' lista' if dentro else ''}"><img class="logo" src="{logo}"><div class="eb">Presente Agência Recria</div>'
+            f'<h1>{t1}<em>{t2}</em></h1><p class="sub">{sub}</p>{dentro}<div class="fio"></div>'
             f'<div class="arroba">@amandarecria · agenciarecria.com.br/links</div></section>')
 
     tit, pars, vis, destaque, fontes_ = c["porque"]
