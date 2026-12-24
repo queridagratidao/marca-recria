@@ -63,6 +63,7 @@ h1{font-family:'Playfair Display';font-size:88px;line-height:1.07;margin-bottom:
 h1 em{display:block}
 .capa .sub{font-size:34px;line-height:1.5;max-width:840px}
 .fio{width:180px;height:3px;background:#c9a24e;margin:44px 0 28px}
+.arroba a{color:inherit}
 .arroba{font-size:23px;color:#e4c988}
 .capa .dentro{margin-top:36px;border:1px solid #6b5628;background:#14120e;padding:26px 32px 14px}
 .dentro b{display:block;font-family:'Playfair Display';font-size:30px;color:#e4c988;margin-bottom:6px}
@@ -205,7 +206,7 @@ def html(c, fnt, logo, icone, presente=False):
                   + "".join(f"<li><i></i><span>{x}</span></li>" for x in c["dentro"] + ([] if presente else [c.get("extra_capa", "No final, um presente a mais: seu direcional personalizado")])) + "</ul></div>")
     capa = (f'<section class="pg dark capa{' lista' if dentro else ''}"><img class="logo" src="{logo}"><div class="eb">Presente Agência Recria</div>'
             f'<h1>{t1}<em>{t2}</em></h1><p class="sub">{sub}</p>{dentro}<div class="fio"></div>'
-            f'<div class="arroba">@amandarecria · www.agenciarecria.com.br/links</div></section>')
+            f'<div class="arroba">@amandarecria · <a href="https://www.agenciarecria.com.br/links/">https://www.agenciarecria.com.br/links</a></div></section>')
 
     tit, pars, vis, destaque, fontes_ = c["porque"]
     p2 = (f'<div class="eb">Por que isso importa</div><h2>{em(tit)}</h2>' + "".join(f"<p>{p}</p>" for p in pars)
@@ -238,7 +239,7 @@ def html(c, fnt, logo, icone, presente=False):
           '<div class="contato"><strong>Amanda Moraes</strong>Agência Recria<br>'
           'E-mail: <a href="mailto:amandarecria@gmail.com">amandarecria@gmail.com</a><br>'
           'Instagram: <a href="https://www.instagram.com/amandarecria">@amandarecria</a><br>'
-          'Links: <a href="https://www.agenciarecria.com.br/links/">www.agenciarecria.com.br/links</a></div>')
+          'Links: <a href="https://www.agenciarecria.com.br/links/">https://www.agenciarecria.com.br/links</a></div>')
 
     corpo = capa + "".join(pagina(n, cor, h) for n, (cor, h) in enumerate(paginas(c, p2, p3, p4, p5, presente), 2))
     return (f'<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Checklist {c["nome"]} · Agência Recria</title>'
