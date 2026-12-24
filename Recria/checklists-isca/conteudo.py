@@ -232,7 +232,7 @@ add(
            [("Site completo de presente", "A sua empresa ganha uma casa própria na internet."),
             ("3 meses de tráfego pago de presente", "Nós cuidamos dos anúncios. A verba investida neles é sua."),
             ("Pagamento em até 12x", "No cartão, para caber no planejamento.")],
-           "Para entrar, é preciso aplicar. Com as vagas do mês preenchidas, o início fica para o mês seguinte ou para quando chegar a sua vez.",
+           "Para entrar, é preciso aplicar. Com as 3 vagas do mês preenchidas, as próximas são da mentoria normal, sem o site e sem o tráfego pago inclusos, também em até 12x no cartão.",
            "Envie <strong>quero aplicar</strong> para amandarecria@gmail.com ou no Direct @amandarecria.",
            "Se a mentoria for interrompida antes do fim, o valor proporcional do site é cobrado."),
 )
