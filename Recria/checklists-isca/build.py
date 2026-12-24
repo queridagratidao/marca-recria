@@ -142,11 +142,16 @@ def exemplo(chave, i):
             '<ul class="faz">' + "".join(f"<li><i></i><span>{p}</span></li>" for p in pontos) + "</ul>")
 
 
-def paginas(c, p2, p3, p4, p5):
+AQUI_PRESENTES = pathlib.Path(__file__).resolve().parent.parent / "quiz" / "presentes"
+AVISO = ('<div class="aviso">Fique até o final: você ganha mais um presente, um <b>direcional personalizado</b> '
+         'para o seu negócio.</div>')
+
+
+def paginas(c, p2, p3, p4, p5, presente=False):
     e = extra.E[c["n"]]
     sumario = ["Por que isso importa", "O caminho do seu cliente", "Sinais de alerta", "Antes e depois", "Possibilidades",
                "Situações por tipo de negócio", "Exemplos reais da Recria", "Mitos e verdades", "Autoavaliação",
-               "Perguntas para pensar", "Dúvidas comuns", "Quem somos", "Seu presente a mais: o direcional personalizado"]
+               "Perguntas para pensar", "Dúvidas comuns", "Quem somos"] + ([] if presente else ["Seu presente a mais: o direcional personalizado"])
     pg = [("dark", cab("Neste presente", "O que você *vai ver*")
            + "".join(f'<div class="sum"><b>{i:02d}</b><span>{t}</span></div>' for i, t in enumerate(sumario, 1))),
           ("light", p2),
@@ -177,16 +182,16 @@ def paginas(c, p2, p3, p4, p5):
             + lista([("Estratégia", "Baseada em comportamento do consumidor."), ("Execução", "Tráfego pago, social media e sites."),
                      ("Direção", "Consultoria, mentoria e treinamento comercial."), ("Aprendizado", "E-books, cursos, aulas e o grupo Recriadores.")])
             + '<div class="box">Recriando marketing, simplificando vendas.</div>'),
-           ("light", cab("Um presente a mais", "Seu direcional *personalizado*")
+           *([] if presente else [("light", cab("Um presente a mais", "Seu direcional *personalizado*")
             + "<p>Com base em tudo que você viu até aqui, responda 5 perguntas rápidas e receba um direcional para o momento do seu negócio.</p>"
             + lista([("Do seu jeito", "Considera o seu momento, o que mais pesa hoje, o que você deseja e quanto pode investir."),
                      ("Com presente junto", "No resultado, você ainda recebe outro checklist gratuito.")])
-            + f'<a class="botao" href="{url}">Clique aqui e responda</a>'),
+            + f'<a class="botao" href="{url}">Clique aqui e responda</a>')]),
            ("dark", p5)]
     return pg
 
 
-def html(c, fnt, logo, icone):
+def html(c, fnt, logo, icone, presente=False):
     rodape = f"Checklist {c['nome']} · Agência Recria"
 
     def pagina(n, cor, corpo):
@@ -197,14 +202,18 @@ def html(c, fnt, logo, icone):
     dentro = ""
     if c.get("dentro"):
         dentro = ('<div class="dentro"><b>O que você recebe aqui</b><ul>'
-                  + "".join(f"<li><i></i><span>{x}</span></li>" for x in c["dentro"] + ["No final, um presente a mais: seu direcional personalizado"]) + "</ul></div>")
+                  + "".join(f"<li><i></i><span>{x}</span></li>" for x in c["dentro"] + ([] if presente else ["No final, um presente a mais: seu direcional personalizado"])) + "</ul></div>")
     capa = (f'<section class="pg dark capa{' lista' if dentro else ''}"><img class="logo" src="{logo}"><div class="eb">Presente Agência Recria</div>'
             f'<h1>{t1}<em>{t2}</em></h1><p class="sub">{sub}</p>{dentro}<div class="fio"></div>'
             f'<div class="arroba">@amandarecria · agenciarecria.com.br/links</div></section>')
 
     tit, pars, vis, destaque, fontes_ = c["porque"]
     p2 = (f'<div class="eb">Por que isso importa</div><h2>{em(tit)}</h2>' + "".join(f"<p>{p}</p>" for p in pars)
-          + visual(vis) + f'<div class="box">{destaque}</div><div class="aviso">Fique até o final: você ganha mais um presente, um <b>direcional personalizado</b> para o seu negócio.</div><div class="fonte">Fonte: {" ".join(fontes_)}</div>')
+          + visual(vis) + f'<div class="box">{destaque}</div>'
+          + AVISO + f'<div class="fonte">Fonte: {" ".join(fontes_)}</div>')
+
+    if presente:
+        p2 = p2.replace(AVISO, "")
 
     tit, itens, destaque = c["poss"]
     p3 = (f'<div class="eb">Possibilidades</div><h2>{em(tit)}</h2>'
@@ -231,7 +240,7 @@ def html(c, fnt, logo, icone):
           'Instagram: <a href="https://www.instagram.com/amandarecria">@amandarecria</a><br>'
           'Links: <a href="https://agenciarecria.com.br/links">agenciarecria.com.br/links</a></div>')
 
-    corpo = capa + "".join(pagina(n, cor, h) for n, (cor, h) in enumerate(paginas(c, p2, p3, p4, p5), 2))
+    corpo = capa + "".join(pagina(n, cor, h) for n, (cor, h) in enumerate(paginas(c, p2, p3, p4, p5, presente), 2))
     return (f'<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Checklist {c["nome"]} · Agência Recria</title>'
             f"<style>{fnt}{CSS}</style></head><body>{corpo}</body></html>")
 
@@ -259,6 +268,7 @@ const {chromium}=require('playwright');
 
 def main():
     SAIDA.mkdir(exist_ok=True)
+    AQUI_PRESENTES.mkdir(exist_ok=True)
     fnt = fontes()
     logo = "data:image/png;base64," + b64("assets/logo.png")
     icone = "data:image/png;base64," + b64("assets/icone.png")
@@ -272,6 +282,12 @@ def main():
             f = tmp / f"{c['n']:02d}.html"
             f.write_text(h, encoding="utf-8")
             args += [str(f), str(SAIDA / f"Checklist {c['n']:02d} - {c['nome']} - Agencia Recria.pdf")]
+        for c in C:
+            h = html(c, fnt, logo, icone, presente=True)
+            assert "/quiz/" not in h and "direcional personalizado" not in h, c["nome"]
+            f = tmp / f"presente-{c['n']:02d}.html"
+            f.write_text(h, encoding="utf-8")
+            args += [str(f), str(AQUI_PRESENTES / f"checklist-{c['n']:02d}.pdf")]
         (tmp / "pdf.js").write_text(JS)
         subprocess.run(["node", str(tmp / "pdf.js"), *args], check=True)
 
