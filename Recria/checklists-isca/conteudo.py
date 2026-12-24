@@ -140,8 +140,8 @@ add(
 add(
     n=5, nome="Google Meu Negócio",
     capa=('Procuram na cidade.', 'Encontram você?',
-          'Quem busca perto de casa costuma estar pronto para comprar. Veja o que o Google Meu Negócio, hoje Perfil da Empresa, pode fazer pela sua.'),
-    dentro=['O quanto um perfil completo pesa na confiança do cliente', 'O que ele entrega: mapa, avaliações, fotos e contato', 'Um teste rápido para ver se o seu perfil ajuda ou afasta'],
+          'Veja o que o Google pode fazer pela sua empresa.'),
+    dentro=['Por que o perfil gera confiança', 'O que o cliente vê no mapa', 'Um teste rápido do seu perfil'],
     porque=("Cliente com *a carteira na mão*",
             ["Quem busca um serviço na própria cidade geralmente já está pronto para comprar. Se o seu perfil não existe ou está pela metade, outra empresa leva.",
              "Perfil completo pesa na confiança, na visita e na intenção de compra."],
@@ -411,3 +411,7 @@ add(
            "A equipe sabe o que oferecer para cada perfil",
            "Sei qual é o valor médio de cada venda"],
 )
+
+for _c in C:
+    if _c["n"] == 5:
+        _c["extra_capa"] = "Um presente a mais no final"

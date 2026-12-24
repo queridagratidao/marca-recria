@@ -202,7 +202,7 @@ def html(c, fnt, logo, icone, presente=False):
     dentro = ""
     if c.get("dentro"):
         dentro = ('<div class="dentro"><b>O que você recebe aqui</b><ul>'
-                  + "".join(f"<li><i></i><span>{x}</span></li>" for x in c["dentro"] + ([] if presente else ["No final, um presente a mais: seu direcional personalizado"])) + "</ul></div>")
+                  + "".join(f"<li><i></i><span>{x}</span></li>" for x in c["dentro"] + ([] if presente else [c.get("extra_capa", "No final, um presente a mais: seu direcional personalizado")])) + "</ul></div>")
     capa = (f'<section class="pg dark capa{' lista' if dentro else ''}"><img class="logo" src="{logo}"><div class="eb">Presente Agência Recria</div>'
             f'<h1>{t1}<em>{t2}</em></h1><p class="sub">{sub}</p>{dentro}<div class="fio"></div>'
             f'<div class="arroba">@amandarecria · www.agenciarecria.com.br/links</div></section>')
