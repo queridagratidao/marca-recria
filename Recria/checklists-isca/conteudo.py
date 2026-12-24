@@ -233,7 +233,7 @@ add(
             ("3 meses de tráfego pago de presente", "Nós cuidamos dos anúncios. A verba investida neles é sua."),
             ("Pagamento em até 12x", "No cartão, para caber no planejamento.")],
            "Para entrar, é preciso aplicar. Com as 3 vagas do mês preenchidas, as próximas são da mentoria normal, sem o site e sem o tráfego pago inclusos, também em até 12x no cartão.",
-           "Envie <strong>quero aplicar</strong> para amandarecria@gmail.com ou no Direct @amandarecria.",
+           "<a class="botao" href="https://www.agenciarecria.com.br/mentoria-recria/">Clique aqui para aplicar</a>",
            "Se a mentoria for interrompida antes do fim, o valor proporcional do site é cobrado."),
 )
 

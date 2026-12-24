@@ -176,7 +176,7 @@ def paginas(c, p2, p3, p4, p5, presente=False):
     if c.get("vagas"):
         tit, intro, itens, regra, chamada, nota = c["vagas"]
         pg.append(("light", cab("Condição especial", tit) + f"<p>{intro}</p>" + lista(itens)
-                   + f'<p style="margin-top:28px">{regra}</p><div class="box">{chamada}</div><div class="fonte">{nota}</div>'))
+                   + f'<p style="margin-top:28px">{regra}</p>{chamada}<div class="fonte">{nota}</div>'))
     url = f"https://www.agenciarecria.com.br/quiz/?c={QUIZ[c['n']]}&utm_source=checklist"
     pg += [("dark", cab("Quem somos", "Marketing com *experiência de verdade*")
             + "<p>Somos a Agência Recria, com Amanda Moraes à frente. São mais de dez anos de experiência em marketing e vendas.</p>"
