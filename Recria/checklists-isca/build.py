@@ -40,6 +40,7 @@ h2{font-family:'Playfair Display';font-size:58px;line-height:1.1;margin-bottom:2
 h1 em,h2 em{color:#9c7a2e}.dark h1 em,.dark h2 em{color:#e4c988}
 p{font-size:28px;line-height:1.48;margin-bottom:18px}
 .rod{position:absolute;left:90px;right:90px;bottom:40px;display:flex;justify-content:space-between;font-size:19px;color:#a68c55}
+.light .item{border-color:#ddd0b4}.light .item b{color:#9c7a2e}
 .capa{padding-top:200px}.capa .logo{width:300px;display:block;margin-bottom:50px}
 .capa.lista{padding-top:120px}.capa.lista .logo{width:260px;margin-bottom:40px}
 h1{font-family:'Playfair Display';font-size:88px;line-height:1.07;margin-bottom:30px}
@@ -120,10 +121,12 @@ def html(c, fnt, logo, icone):
           + "".join(f'<div class="item"><b>{a}</b><span>{b}</span></div>' for a, b in itens)
           + f'<div class="box">{destaque}</div>')
 
-    p4 = ('<div class="eb">Autoavaliação</div><h2>Marque o que <em>já é verdade</em> hoje</h2><ul>'
+    tit, fecho = c.get("auto", ("Marque o que *já é verdade* hoje",
+        "Cada item em branco é um lugar onde pode estar escapando venda. "
+        "Quanto mais em branco, mais oportunidade esperando por você."))
+    p4 = (f'<div class="eb">Autoavaliação</div><h2>{em(tit)}</h2><ul>'
           + "".join(f"<li><i></i><span>{q}</span></li>" for q in c["check"])
-          + '</ul><div class="box">Cada item em branco é um lugar onde pode estar escapando venda. '
-            'Quanto mais em branco, mais oportunidade esperando por você.</div>')
+          + f'</ul><div class="box">{fecho}</div>')
 
     p5 = ('<div class="eb">E agora?</div><h2>Três caminhos <em>com a Recria</em></h2>'
           '<div class="cam"><b>1. Nós fazemos por você</b><span>Tráfego pago e social media para quem quer o marketing rodando '
@@ -138,7 +141,14 @@ def html(c, fnt, logo, icone):
           'Instagram: <a href="https://www.instagram.com/amandarecria">@amandarecria</a><br>'
           'Links: <a href="https://agenciarecria.com.br/links">agenciarecria.com.br/links</a></div>')
 
-    corpo = (capa + pagina(2, "light", p2) + pagina(3, "dark", p3) + pagina(4, "light", p4) + pagina(5, "dark", p5))
+    miolo = [("light", p2), ("dark", p3), ("light", p4)]
+    if c.get("vagas"):
+        tit, intro, itens, regra, chamada, nota = c["vagas"]
+        miolo.append(("light", f'<div class="eb">Condição especial</div><h2>{em(tit)}</h2><p>{intro}</p>'
+                      + "".join(f'<div class="item"><b>{a}</b><span>{d}</span></div>' for a, d in itens)
+                      + f'<p style="margin-top:28px">{regra}</p><div class="box">{chamada}</div><div class="fonte">{nota}</div>'))
+    miolo.append(("dark", p5))
+    corpo = capa + "".join(pagina(n, cor, h) for n, (cor, h) in enumerate(miolo, 2))
     return (f'<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Checklist {c["nome"]} · Agência Recria</title>'
             f"<style>{fnt}{CSS}</style></head><body>{corpo}</body></html>")
 
