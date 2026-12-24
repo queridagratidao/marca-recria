@@ -205,7 +205,7 @@ def html(c, fnt, logo, icone, presente=False):
                   + "".join(f"<li><i></i><span>{x}</span></li>" for x in c["dentro"] + ([] if presente else ["No final, um presente a mais: seu direcional personalizado"])) + "</ul></div>")
     capa = (f'<section class="pg dark capa{' lista' if dentro else ''}"><img class="logo" src="{logo}"><div class="eb">Presente Agência Recria</div>'
             f'<h1>{t1}<em>{t2}</em></h1><p class="sub">{sub}</p>{dentro}<div class="fio"></div>'
-            f'<div class="arroba">@amandarecria · agenciarecria.com.br/links</div></section>')
+            f'<div class="arroba">@amandarecria · www.agenciarecria.com.br/links</div></section>')
 
     tit, pars, vis, destaque, fontes_ = c["porque"]
     p2 = (f'<div class="eb">Por que isso importa</div><h2>{em(tit)}</h2>' + "".join(f"<p>{p}</p>" for p in pars)
@@ -238,7 +238,7 @@ def html(c, fnt, logo, icone, presente=False):
           '<div class="contato"><strong>Amanda Moraes</strong>Agência Recria<br>'
           'E-mail: <a href="mailto:amandarecria@gmail.com">amandarecria@gmail.com</a><br>'
           'Instagram: <a href="https://www.instagram.com/amandarecria">@amandarecria</a><br>'
-          'Links: <a href="https://agenciarecria.com.br/links">agenciarecria.com.br/links</a></div>')
+          'Links: <a href="https://www.agenciarecria.com.br/links/">www.agenciarecria.com.br/links</a></div>')
 
     corpo = capa + "".join(pagina(n, cor, h) for n, (cor, h) in enumerate(paginas(c, p2, p3, p4, p5, presente), 2))
     return (f'<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Checklist {c["nome"]} · Agência Recria</title>'
