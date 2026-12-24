@@ -6,6 +6,7 @@ import re
 import subprocess
 import tempfile
 
+import extra
 from conteudo import C
 
 AQUI = pathlib.Path(__file__).resolve().parent
@@ -41,8 +42,23 @@ h1 em,h2 em{color:#9c7a2e}.dark h1 em,.dark h2 em{color:#e4c988}
 p{font-size:28px;line-height:1.48;margin-bottom:18px}
 .rod{position:absolute;left:90px;right:90px;bottom:40px;display:flex;justify-content:space-between;font-size:19px;color:#a68c55}
 .light .item{border-color:#ddd0b4}.light .item b{color:#9c7a2e}
+h3{font-family:'Playfair Display';font-size:44px;line-height:1.2;margin:0 0 30px}
+.aviso{margin-top:14px;border:2px dashed #c9a24e;padding:10px 20px;font-size:22px;line-height:1.4}
+.botao{display:block;margin-top:44px;background:#c9a24e;color:#0b0b0b;text-align:center;font-weight:700;font-size:34px;padding:30px;text-decoration:none}
+.sum{display:flex;gap:26px;padding:12px 0;border-bottom:1px solid #3a3222;font-size:27px}.sum b{color:#c9a24e;font-family:'Playfair Display';flex:none}
+.passo{display:flex;gap:30px;margin-bottom:34px}.passo>b{flex:none;width:72px;height:72px;border-radius:50%;background:#c9a24e;color:#0b0b0b;text-align:center;line-height:72px;font-size:32px}
+.passo strong{display:block;font-family:'Playfair Display';font-size:36px;color:#e4c988}.passo span{font-size:28px}
+.sinal{border-left:6px solid #c9a24e;background:#fff;padding:22px 28px;margin-bottom:18px;font-size:28px;line-height:1.4}
+.ad{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:16px}.ad span{padding:20px 22px;font-size:26px;line-height:1.35;border:1px solid #3a3222}
+.ad span+span{background:#1b1710;border-color:#c9a24e;color:#e4c988}.ad.topo span{border:0;background:none;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:22px;padding:0 22px;color:#c9a24e}
+.mito{padding:22px 0;border-bottom:1px solid #ddd0b4}.mito s{display:block;font-family:'Playfair Display';font-size:32px;color:#9c7a2e;margin-bottom:8px}.mito span{font-size:27px;line-height:1.4}
+.perg{margin-bottom:34px}.perg span{font-size:29px;line-height:1.4}.perg u{display:block;height:58px;border-bottom:2px solid #6b5628;text-decoration:none}
+img.peca{display:block;width:680px;height:680px;margin:0 auto 26px;border:2px solid #c9a24e}
+img.peca.tela{width:460px;height:685px;object-fit:cover;object-position:top}
+ul.faz li{font-size:25px;padding:8px 0;border:0}ul.faz li i{width:14px;height:14px;background:#c9a24e;margin-top:11px}
+.light .item{border-color:#ddd0b4}
 .capa{padding-top:200px}.capa .logo{width:300px;display:block;margin-bottom:50px}
-.capa.lista{padding-top:120px}.capa.lista .logo{width:260px;margin-bottom:40px}
+.capa.lista{padding-top:90px}.capa.lista .logo{width:260px;margin-bottom:40px}
 h1{font-family:'Playfair Display';font-size:88px;line-height:1.07;margin-bottom:30px}
 h1 em{display:block}
 .capa .sub{font-size:34px;line-height:1.5;max-width:840px}
@@ -96,6 +112,80 @@ def visual(v):
     return h + "</div>"
 
 
+QUIZ = {1: "instagram", 2: "instagram-vendas", 3: "site", 4: "site-vendas", 5: "google", 6: "consultoria", 7: "mentoria",
+        8: "aprender", 9: "anuncios", 10: "social-media", 11: "atendimento", 12: "base", 13: "esteira"}
+
+SITES = {"site-home": ("O site da Agência Recria", ["Diz logo quem somos e o que fazemos", "Abre bem no celular", "Leva ao contato"]),
+         "site-links": ("A nossa página de links", ["Reúne as ofertas em um só endereço", "Cada caminho com um botão", "Serve para a bio do Instagram"]),
+         "site-produto": ("Uma página de produto nossa", ["Fala de um assunto por vez", "Mostra o que está incluso", "Tem um botão claro de compra"])}
+
+
+def cab(eb, tit):
+    return f'<div class="eb">{eb}</div><h2>{em(tit)}</h2>'
+
+
+def lista(itens):
+    return "".join(f'<div class="item"><b>{a}</b><span>{b}</span></div>' for a, b in itens)
+
+
+def exemplo(chave, i):
+    if isinstance(chave, int):
+        nome, pontos = extra.PECAS[chave]
+        eb, cls = "Peça criada pela Agência Recria", "peca"
+        arq = f"assets/pecas/{chave:02d}.jpg"
+    else:
+        nome, pontos = SITES[chave]
+        eb, cls = "Exemplo real da Recria", "peca tela"
+        arq = f"assets/pecas/{chave}.jpg"
+    return (f'<div class="eb">{eb} · exemplo {i} de 4</div><h3>{nome}</h3>'
+            f'<img class="{cls}" src="data:image/jpeg;base64,{b64(arq)}">'
+            '<ul class="faz">' + "".join(f"<li><i></i><span>{p}</span></li>" for p in pontos) + "</ul>")
+
+
+def paginas(c, p2, p3, p4, p5):
+    e = extra.E[c["n"]]
+    sumario = ["Por que isso importa", "O caminho do seu cliente", "Sinais de alerta", "Antes e depois", "Possibilidades",
+               "Situações por tipo de negócio", "Exemplos reais da Recria", "Mitos e verdades", "Autoavaliação",
+               "Perguntas para pensar", "Dúvidas comuns", "Quem somos", "Seu presente a mais: o direcional personalizado"]
+    pg = [("dark", cab("Neste presente", "O que você *vai ver*")
+           + "".join(f'<div class="sum"><b>{i:02d}</b><span>{t}</span></div>' for i, t in enumerate(sumario, 1))),
+          ("light", p2),
+          ("dark", cab("O caminho do seu cliente", "Como a decisão *acontece*")
+           + "".join(f'<div class="passo"><b>{i}</b><div><strong>{a}</strong><span>{t}</span></div></div>' for i, (a, t) in enumerate(e["jornada"], 1))
+           + '<div class="box">Em cada uma dessas etapas dá para ganhar ou perder um cliente.</div>'),
+          ("light", cab("Sinais de alerta", "Você reconhece *alguma cena?*")
+           + "".join(f'<div class="sinal">{t}</div>' for t in e["sinais"])),
+          ("dark", cab("Antes e depois", "O que pode *mudar*")
+           + '<div class="ad topo"><span>Hoje</span><span>Com estrutura</span></div>'
+           + "".join(f'<div class="ad"><span>{a}</span><span>{d}</span></div>' for a, d in e["antes"])),
+          ("light", p3),
+          ("dark", cab("Situações ilustrativas", "E no *seu tipo* de negócio?") + lista(e["negocios"]))]
+    pg += [("light" if i % 2 else "dark", exemplo(ch, i)) for i, ch in enumerate(e["pecas"], 1)]
+    pg += [("light", cab("Mitos e verdades", "O que dizem e *o que é*")
+            + "".join(f'<div class="mito"><s>{m}</s><span>{v}</span></div>' for m, v in e["mitos"])),
+           ("dark", p4) if False else ("light", p4),
+           ("dark", cab("Para pensar", "Responda *com sinceridade*")
+            + "".join(f'<div class="perg"><span>{q}</span><u></u></div>' for q in e["perguntas"])),
+           ("light", cab("Dúvidas comuns", "Antes que você *pergunte*") + lista(e["faq"]))]
+    if c.get("vagas"):
+        tit, intro, itens, regra, chamada, nota = c["vagas"]
+        pg.append(("light", cab("Condição especial", tit) + f"<p>{intro}</p>" + lista(itens)
+                   + f'<p style="margin-top:28px">{regra}</p><div class="box">{chamada}</div><div class="fonte">{nota}</div>'))
+    url = f"https://www.agenciarecria.com.br/quiz/?c={QUIZ[c['n']]}&utm_source=checklist"
+    pg += [("dark", cab("Quem somos", "Marketing com *experiência de verdade*")
+            + "<p>Somos a Agência Recria, com Amanda Moraes à frente. São mais de dez anos de experiência em marketing e vendas.</p>"
+            + lista([("Estratégia", "Baseada em comportamento do consumidor."), ("Execução", "Tráfego pago, social media e sites."),
+                     ("Direção", "Consultoria, mentoria e treinamento comercial."), ("Aprendizado", "E-books, cursos, aulas e o grupo Recriadores.")])
+            + '<div class="box">Recriando marketing, simplificando vendas.</div>'),
+           ("light", cab("Um presente a mais", "Seu direcional *personalizado*")
+            + "<p>Com base em tudo que você viu até aqui, responda 5 perguntas rápidas e receba um direcional para o momento do seu negócio.</p>"
+            + lista([("Do seu jeito", "Considera o seu momento, o que mais pesa hoje, o que você deseja e quanto pode investir."),
+                     ("Com presente junto", "No resultado, você ainda recebe outro checklist gratuito.")])
+            + f'<a class="botao" href="{url}">Clique aqui e responda</a>'),
+           ("dark", p5)]
+    return pg
+
+
 def html(c, fnt, logo, icone):
     rodape = f"Checklist {c['nome']} · Agência Recria"
 
@@ -107,14 +197,14 @@ def html(c, fnt, logo, icone):
     dentro = ""
     if c.get("dentro"):
         dentro = ('<div class="dentro"><b>O que você recebe aqui</b><ul>'
-                  + "".join(f"<li><i></i><span>{x}</span></li>" for x in c["dentro"]) + "</ul></div>")
+                  + "".join(f"<li><i></i><span>{x}</span></li>" for x in c["dentro"] + ["No final, um presente a mais: seu direcional personalizado"]) + "</ul></div>")
     capa = (f'<section class="pg dark capa{' lista' if dentro else ''}"><img class="logo" src="{logo}"><div class="eb">Presente Agência Recria</div>'
             f'<h1>{t1}<em>{t2}</em></h1><p class="sub">{sub}</p>{dentro}<div class="fio"></div>'
             f'<div class="arroba">@amandarecria · agenciarecria.com.br/links</div></section>')
 
     tit, pars, vis, destaque, fontes_ = c["porque"]
     p2 = (f'<div class="eb">Por que isso importa</div><h2>{em(tit)}</h2>' + "".join(f"<p>{p}</p>" for p in pars)
-          + visual(vis) + f'<div class="box">{destaque}</div><div class="fonte">Fonte: {" ".join(fontes_)}</div>')
+          + visual(vis) + f'<div class="box">{destaque}</div><div class="aviso">Fique até o final: você ganha mais um presente, um <b>direcional personalizado</b> para o seu negócio.</div><div class="fonte">Fonte: {" ".join(fontes_)}</div>')
 
     tit, itens, destaque = c["poss"]
     p3 = (f'<div class="eb">Possibilidades</div><h2>{em(tit)}</h2>'
@@ -141,14 +231,7 @@ def html(c, fnt, logo, icone):
           'Instagram: <a href="https://www.instagram.com/amandarecria">@amandarecria</a><br>'
           'Links: <a href="https://agenciarecria.com.br/links">agenciarecria.com.br/links</a></div>')
 
-    miolo = [("light", p2), ("dark", p3), ("light", p4)]
-    if c.get("vagas"):
-        tit, intro, itens, regra, chamada, nota = c["vagas"]
-        miolo.append(("light", f'<div class="eb">Condição especial</div><h2>{em(tit)}</h2><p>{intro}</p>'
-                      + "".join(f'<div class="item"><b>{a}</b><span>{d}</span></div>' for a, d in itens)
-                      + f'<p style="margin-top:28px">{regra}</p><div class="box">{chamada}</div><div class="fonte">{nota}</div>'))
-    miolo.append(("dark", p5))
-    corpo = capa + "".join(pagina(n, cor, h) for n, (cor, h) in enumerate(miolo, 2))
+    corpo = capa + "".join(pagina(n, cor, h) for n, (cor, h) in enumerate(paginas(c, p2, p3, p4, p5), 2))
     return (f'<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Checklist {c["nome"]} · Agência Recria</title>'
             f"<style>{fnt}{CSS}</style></head><body>{corpo}</body></html>")
 
